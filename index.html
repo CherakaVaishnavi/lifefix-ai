@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LifeFix AI — Your Personal Growth Assistant</title>
+
+  <!-- Google Fonts: Syne (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER / NAVBAR
+  ============================================================ -->
+  <header class="header">
+    <div class="container header__inner">
+      <div class="logo">
+        <span class="logo__icon">⚡</span>
+        <span class="logo__text">LifeFix <em>AI</em></span>
+      </div>
+      <nav class="nav">
+        <a href="#goal-section" class="nav__link">Plan</a>
+        <a href="#progress-section" class="nav__link">Progress</a>
+        <a href="#tips-section" class="nav__link">Tips</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <!-- Decorative blobs (CSS animated) -->
+      <div class="blob blob--1" aria-hidden="true"></div>
+      <div class="blob blob--2" aria-hidden="true"></div>
+
+      <div class="hero__badge">🚀 AI-Powered Self-Improvement</div>
+      <h1 class="hero__title">
+        Turn your goals into<br />
+        <span class="hero__accent">daily actions.</span>
+      </h1>
+      <p class="hero__subtitle">
+        Tell LifeFix AI what you want to achieve — get a personalised,
+        step-by-step improvement plan in seconds.
+      </p>
+
+      <!-- ── Goal Input Card ── -->
+      <div class="goal-card" id="goal-section">
+        <label class="goal-card__label" for="goalInput">
+          What's your personal goal?
+        </label>
+        <div class="goal-card__row">
+          <input
+            type="text"
+            id="goalInput"
+            class="goal-card__input"
+            placeholder="e.g. I want to improve my fitness…"
+            maxlength="200"
+            autocomplete="off"
+          />
+          <button id="generateBtn" class="btn btn--primary" onclick="generatePlan()">
+            <span class="btn__label">Generate Plan</span>
+            <span class="btn__icon">→</span>
+          </button>
+        </div>
+        <!-- Quick-pick chips -->
+        <div class="chips" id="chips">
+          <span class="chip" onclick="fillGoal('I want to improve my fitness')">🏋️ Fitness</span>
+          <span class="chip" onclick="fillGoal('I want to read more books')">📚 Reading</span>
+          <span class="chip" onclick="fillGoal('I want to learn a new skill')">💡 New Skill</span>
+          <span class="chip" onclick="fillGoal('I want to reduce stress')">🧘 Mindfulness</span>
+          <span class="chip" onclick="fillGoal('I want to eat healthier')">🥗 Nutrition</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       AI RESPONSE SECTION  (hidden until plan is generated)
+  ============================================================ -->
+  <section class="response-section container" id="responseSection" style="display:none;">
+
+    <!-- Loading spinner shown while "thinking" -->
+    <div class="loader" id="loader">
+      <div class="loader__dots">
+        <span></span><span></span><span></span>
+      </div>
+      <p class="loader__text">LifeFix AI is crafting your plan…</p>
+    </div>
+
+    <!-- Plan content shown after loading -->
+    <div id="planContent" style="display:none;">
+
+      <!-- Goal recap banner -->
+      <div class="goal-banner" id="goalBanner"></div>
+
+      <!-- Three columns: Daily Tasks | Motivational | Progress Tips -->
+      <div class="cards-grid">
+
+        <!-- Daily Tasks -->
+        <div class="card card--tasks">
+          <div class="card__icon">📅</div>
+          <h3 class="card__title">Daily Tasks</h3>
+          <ul class="task-list" id="dailyTasks"></ul>
+        </div>
+
+        <!-- Motivational Suggestions -->
+        <div class="card card--motivation">
+          <div class="card__icon">💬</div>
+          <h3 class="card__title">Motivational Boosts</h3>
+          <div class="motivation-list" id="motivationList"></div>
+        </div>
+
+        <!-- Progress Tips -->
+        <div class="card card--tips" id="tips-section">
+          <div class="card__icon">📈</div>
+          <h3 class="card__title">Progress Tips</h3>
+          <ul class="tips-list" id="progressTips"></ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROGRESS TRACKER SECTION
+  ============================================================ -->
+  <section class="progress-section container" id="progress-section">
+    <h2 class="section-title">
+      <span class="section-title__accent">🎯</span> Progress Tracker
+    </h2>
+    <p class="section-subtitle">
+      Check off tasks as you complete them each day. Your streak keeps you accountable!
+    </p>
+
+    <!-- Streak counter -->
+    <div class="streak-bar">
+      <div class="streak-item">
+        <span class="streak-item__number" id="completedCount">0</span>
+        <span class="streak-item__label">Completed</span>
+      </div>
+      <div class="streak-item">
+        <span class="streak-item__number" id="totalCount">0</span>
+        <span class="streak-item__label">Total Tasks</span>
+      </div>
+      <div class="streak-item">
+        <span class="streak-item__number" id="streakDays">0</span>
+        <span class="streak-item__label">Day Streak 🔥</span>
+      </div>
+    </div>
+
+    <!-- Visual progress bar -->
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progressBarFill" style="width:0%"></div>
+      </div>
+      <span class="progress-bar-pct" id="progressPct">0%</span>
+    </div>
+
+    <!-- Checklist rendered by JS after plan generation -->
+    <div class="checklist-wrap" id="checklistWrap">
+      <p class="checklist-empty" id="checklistEmpty">
+        Generate a plan above to start tracking your progress!
+      </p>
+      <ul class="checklist" id="checklist"></ul>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>⚡ LifeFix AI</span>
+      <span>Built for internship prototype · 2025</span>
+    </div>
+  </footer>
+
+  <!-- Main script -->
+  <script src="script.js"></script>
+</body>
+</html>
