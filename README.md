@@ -32,24 +32,6 @@ LifeFix-AI/
 
 ---
 
-## 🚀 How to Run Locally in VS Code
-
-### Option A — Open directly in your browser (simplest)
-1. Download or unzip the project folder.
-2. Double-click `index.html` — it opens in your default browser. Done!
-
-### Option B — Live Server in VS Code (recommended for development)
-1. Open **VS Code**.
-2. Go to **File → Open Folder** and select the `LifeFix-AI` folder.
-3. Install the **Live Server** extension:
-   - Press `Ctrl + Shift + X` (Windows/Linux) or `Cmd + Shift + X` (Mac)
-   - Search for **"Live Server"** by Ritwick Dey
-   - Click **Install**
-4. Right-click `index.html` in the Explorer panel → **"Open with Live Server"**
-5. Your browser opens at `http://127.0.0.1:5500` — changes auto-refresh!
-
-> **No Node.js, no npm, no build tools required.** Pure HTML/CSS/JS.
-
 ---
 
 ## 🎯 Supported Goals
@@ -89,8 +71,6 @@ Any unrecognised goal falls back to a **general improvement plan**.
 8. When all tasks are ticked, `showConfetti()` fires a fun celebration animation.
 
 ---
-
-## 📸 Screenshots
 
 > Run the app in your browser to see the full UI.  
 > Key screens: **Hero → Goal Input → AI Plan Cards → Progress Tracker**
